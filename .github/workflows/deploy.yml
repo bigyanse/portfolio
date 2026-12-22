@@ -1,0 +1,39 @@
+name: Deploy to nanode
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # The server key is limited to the site folder, so the destination is "./"
+      - name: Sync site
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -rlz --delete --chmod=D755,F644 \
+            --exclude .git --exclude .github --exclude .gitignore \
+            --exclude README.md --exclude CNAME --exclude vite.config.ts \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            ./ "user@$HOST:./"
