@@ -17,6 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
 
       - name: Set up SSH
         env:
@@ -27,13 +35,9 @@ jobs:
           (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key)
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      # The server key is limited to the site folder, so the destination is "./"
-      - name: Sync site
+      # The server key is limited to the app folder, so the destination is "./"
+      - name: Deploy
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
-        run: |
-          rsync -rlz --delete --chmod=D755,F644 \
-            --exclude .git --exclude .github --exclude .gitignore \
-            --exclude README.md --exclude CNAME --exclude vite.config.ts \
-            -e "ssh -i ~/.ssh/deploy_key" \
-            ./ "user@$HOST:./"
+          RSYNC_RSH: ssh -i ~/.ssh/deploy_key
+        run: deploy/deploy.sh "user@$HOST:./"

@@ -1,0 +1,5 @@
+# Allow these exact versions before pnpm's one-day release delay has passed
+minimumReleaseAgeExclude:
+  - '@sveltejs/kit@3.6.0'
+  - '@sveltejs/adapter-node@6.0.8'
+  - '@sveltejs/adapter-server@0.2.1'
