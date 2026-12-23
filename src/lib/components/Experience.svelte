@@ -1,4 +1,6 @@
 <script lang="ts">
+	import SectionHeading from './SectionHeading.svelte';
+
 	const jobs = [
 		{
 			company: 'Geofinity Solutions Pvt. Ltd.',
@@ -39,7 +41,7 @@
 {/snippet}
 
 <section id="experience">
-	<h2 class="section__heading">Experience</h2>
+	<SectionHeading title="Experience" />
 	<div class="timeline">
 		<!-- Entries alternate between the left and right side of the timeline -->
 		{#each jobs as job, i (job.company)}
@@ -66,12 +68,10 @@
 	</div>
 	<div class="skills">
 		<h3 class="section__inner-heading">Tools I Use</h3>
-		<a href="https://bigyandahal.com">
 			<div class="skills__list">
 				{#each skills as skill (skill)}
-					<img src="https://skillicons.dev/icons?i={skill}" alt={skill} width="48" height="48" loading="lazy" />
+					<img src="https://skillicons.dev/icons?i={skill}" alt={skill} title={skill} width="48" height="48" loading="lazy" />
 				{/each}
 			</div>
-		</a>
 	</div>
 </section>

@@ -1,43 +1,36 @@
-export type Post = {
+import { and, desc, eq } from 'drizzle-orm';
+import { getDb } from './db';
+import { posts } from './db/schema';
+
+const published = eq(posts.status, 'published');
+
+export type PostSummary = {
+	slug: string;
 	title: string;
 	brief: string;
-	url: string;
-	publishedAt: string;
-	coverImage: { url: string } | null;
+	coverImage: string | null;
+	publishedAt: Date | null;
 };
 
-const ENDPOINT = 'https://gql.hashnode.com';
-const QUERY = `query Publication {
-	publication(host: "blog.bigyandahal.com") {
-		posts(first: 10) {
-			edges { node { title brief url publishedAt coverImage { url } } }
-		}
-	}
-}`;
-const TTL = 10 * 60 * 1000;
+export function getPosts(limit = 100): Promise<PostSummary[]> {
+	return getDb()
+		.select({
+			slug: posts.slug,
+			title: posts.title,
+			brief: posts.brief,
+			coverImage: posts.coverImage,
+			publishedAt: posts.publishedAt
+		})
+		.from(posts)
+		.where(published)
+		.orderBy(desc(posts.publishedAt))
+		.limit(limit);
+}
 
-let posts: Post[] = [];
-let expires = 0;
-
-// Cached so that page views don't each wait on Hashnode. On failure the last
-// good list is served and the next request after the TTL tries again.
-export async function getPosts(fetch: typeof globalThis.fetch): Promise<Post[]> {
-	if (Date.now() < expires) return posts;
-	expires = Date.now() + TTL;
-
-	try {
-		const res = await fetch(ENDPOINT, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ query: QUERY }),
-			signal: AbortSignal.timeout(3000)
-		});
-		if (!res.ok) throw new Error(`Hashnode responded ${res.status}`);
-		const body = await res.json();
-		posts = body.data.publication.posts.edges.map((edge: { node: Post }) => edge.node);
-	} catch (error) {
-		console.error('Could not load blog posts:', error);
-	}
-
-	return posts;
+export async function getPost(slug: string) {
+	const [post] = await getDb()
+		.select()
+		.from(posts)
+		.where(and(published, eq(posts.slug, slug)));
+	return post;
 }

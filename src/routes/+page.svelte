@@ -1,14 +1,14 @@
 <script lang="ts">
 	import Blog from '../lib/components/Blog.svelte';
 	import Experience from '../lib/components/Experience.svelte';
-	import Footer from '../lib/components/Footer.svelte';
-	import Header from '../lib/components/Header.svelte';
 	import Projects from '../lib/components/Projects.svelte';
+	import SectionHeading from '../lib/components/SectionHeading.svelte';
 
 	let { data } = $props();
 </script>
 
 <svelte:head>
+  <link rel="preload" href="/assets/img/starry_sky.webp" as="image" fetchpriority="high" />
   <title>Bigyan Dahal | Software Engineer</title>
 
   <meta name="description"
@@ -45,19 +45,16 @@
   <!-- /Twitter Meta Tags -->
 </svelte:head>
 
-<Header />
-<main class="main">
-	<section id="hero">
-		<div class="hero">
-			<div class="hero__display">
-				<h1 class="display__heading">HI, I'M BIGYAN</h1>
-				<div class="display__designation">Software Engineer</div>
-			</div>
-			<a target="_blank" href="/assets/file/Bigyan_Dahal_Résumé.pdf" class="cta">Résumé</a>
-		</div>
-	</section>
-	<section id="about">
-		<h2 class="section__heading">About</h2>
+	<section id="hero" class="hero">
+	<h1 class="hero__heading">Hi, I'm Bigyan</h1>
+	<p class="hero__designation">Software Engineer</p>
+	<div class="hero__actions">
+		<a class="button" target="_blank" href="/assets/file/Bigyan_Dahal_Résumé.pdf">Résumé</a>
+		<a class="button button--ghost" href="/blog">Read the blog</a>
+	</div>
+</section>
+<section id="about">
+		<SectionHeading title="About" />
 		<div class="about">
 			<img class="about__logo" src="/assets/img/logo-png.webp" width="140" height="140" alt="Bigyan Dahal"
 				loading="lazy" />
@@ -73,15 +70,13 @@
 	<Projects />
 	<Blog posts={data.posts} />
 	<section id="contact">
-		<h2 class="section__heading">Contact</h2>
+		<SectionHeading title="Contact" />
 		<div class="contact">
-			<form class="contact__form">
-				<input type="text" placeholder="Name" />
-				<input type="text" placeholder="Email" />
-				<textarea placeholder="Message"></textarea>
-				<button>Message</button>
+			<form class="form">
+				<input type="text" name="name" autocomplete="name" placeholder="Name" aria-label="Name" />
+				<input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" />
+				<textarea name="message" placeholder="Message" aria-label="Message"></textarea>
+				<button class="button">Send message</button>
 			</form>
 		</div>
 	</section>
-</main>
-<Footer />

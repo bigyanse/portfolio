@@ -1,3 +1,5 @@
+allowBuilds:
+  esbuild: false
 # Allow these exact versions before pnpm's one-day release delay has passed
 minimumReleaseAgeExclude:
   - '@sveltejs/kit@3.6.0'

@@ -6,3 +6,5 @@ dist
 .env
 build
 .svelte-kit
+!.env.example
+hashnode-export

@@ -8,12 +8,21 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "comments": "node --env-file-if-exists=.env scripts/comments.ts",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:import": "node --env-file-if-exists=.env scripts/import-hashnode.ts"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "6.0.8",
     "@sveltejs/kit": "^3.6.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^24.19.5",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
+    "marked": "^18.4.2",
+    "postgres": "^4.3.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.1",
     "typescript": "^6.0.3",

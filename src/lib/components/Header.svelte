@@ -1,42 +1,44 @@
 <script lang="ts">
+	import { page } from '$app/state';
+
 	const links = [
-		['/#', 'Home'],
-		['#about', 'About'],
-		['#experience', 'Experience'],
-		['#projects', 'Projects'],
-		['#blog', 'Blog'],
-		['#contact', 'Contact']
+		['/#about', 'About'],
+		['/#experience', 'Experience'],
+		['/#projects', 'Projects'],
+		['/blog', 'Blog'],
+		['/#contact', 'Contact']
 	];
 
 	let open = $state(false);
-	let nav: HTMLElement;
-	let height = $state(0);
+	let header: HTMLElement;
 	let scrollY = $state(0);
 
-	function closeOnOutsideClick(event: MouseEvent) {
-		if (!nav.contains(event.target as Node)) open = false;
-	}
+	const current = (href: string) =>
+		href === '/blog' && page.url.pathname.startsWith('/blog') ? 'page' : undefined;
 </script>
 
-<svelte:window bind:scrollY onclick={closeOnOutsideClick} />
+<svelte:window
+	bind:scrollY
+	onclick={(event) => {
+		if (!header.contains(event.target as Node)) open = false;
+	}}
+	onkeydown={(event) => {
+		if (event.key === 'Escape') open = false;
+	}}
+/>
 
-<header class={['header', { header__borderize: scrollY > height }]} bind:offsetHeight={height}>
-	<h1 class="header__brand">Bigyan Dahal</h1>
-	<nav class="header__nav" bind:this={nav}>
-		<button class="header__menu-btn" aria-label="Menu" aria-expanded={open} onclick={() => (open = !open)}>
-			<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<path
-					fill-rule="evenodd"
-					clip-rule="evenodd"
-					d="M4 5C3.44772 5 3 5.44772 3 6C3 6.55228 3.44772 7 4 7H20C20.5523 7 21 6.55228 21 6C21 5.44772 20.5523 5 20 5H4ZM7 12C7 11.4477 7.44772 11 8 11H20C20.5523 11 21 11.4477 21 12C21 12.5523 20.5523 13 20 13H8C7.44772 13 7 12.5523 7 12ZM13 18C13 17.4477 13.4477 17 14 17H20C20.5523 17 21 17.4477 21 18C21 18.5523 20.5523 19 20 19H14C13.4477 19 13 18.5523 13 18Z"
-					fill="var(--text)"
-				/>
+<header class={['header', { 'header--scrolled': scrollY > 0 }]} bind:this={header}>
+	<div class="container header__inner">
+		<a class="header__brand" href="/">Bigyan Dahal</a>
+		<button class="header__toggle" aria-label="Menu" aria-expanded={open} aria-controls="nav" onclick={() => (open = !open)}>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+				<path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
 			</svg>
 		</button>
-		<ul class={['header__ul', { show: open }]}>
+		<nav id="nav" class={['header__nav', { 'header__nav--open': open }]} aria-label="Main">
 			{#each links as [href, label] (href)}
-				<li><a {href}>{label}</a></li>
+				<a {href} aria-current={current(href)} onclick={() => (open = false)}>{label}</a>
 			{/each}
-		</ul>
-	</nav>
+		</nav>
+	</div>
 </header>

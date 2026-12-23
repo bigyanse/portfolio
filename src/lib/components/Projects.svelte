@@ -1,4 +1,6 @@
 <script lang="ts">
+	import SectionHeading from './SectionHeading.svelte';
+
 	const projects = [
 		{ name: 'Passman', alt: 'Passman', image: 'passman', url: 'https://github.com/bigyanse/passman' },
 		{ name: 'LMS', alt: 'Library Management System', image: 'lms', url: 'https://github.com/bigyanse/lms-frontend' },
@@ -10,10 +12,10 @@
 </script>
 
 <section id="projects">
-	<h2 class="section__heading">Projects</h2>
+	<SectionHeading title="Projects" />
 	<div class="projects">
 		{#each projects as project (project.name)}
-			<a target="_blank" href={project.url} class="project">
+			<a target="_blank" rel="noopener" href={project.url} class="project">
 				<div>
 					<img src="/assets/img/{project.image}.webp" alt={project.alt} width="250" height="200" loading="lazy" />
 					<div class="project__info">

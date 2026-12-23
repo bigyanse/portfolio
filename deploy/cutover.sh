@@ -5,7 +5,7 @@ set -euo pipefail
 
 site=$(readlink -f /etc/nginx/sites-enabled/bigyandahal.com)
 keys=/home/user/.ssh/authorized_keys
-backup=/root/bigyandahal.com.nginx.bak
+backup=/root/bigyandahal.com.nginx.$(date +%Y%m%d-%H%M%S).bak
 
 curl -fsS -o /dev/null http://127.0.0.1:3001/ || { echo 'The app is not answering on port 3001, nothing changed' >&2; exit 1; }
 grep -qF 'try_files $uri $uri/ =404;' "$site" || { echo "Unexpected config in $site, nothing changed" >&2; exit 1; }
