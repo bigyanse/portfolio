@@ -9,6 +9,19 @@ set -euo pipefail
 host=${1:-nanode}
 dir=${2:-$HOME/backups/portfolio}
 
+# a popup with the result, where there is a desktop to show it on
+notify() {
+    local status=$?
+    command -v notify-send >/dev/null || return 0
+    if [ "$status" = 0 ]; then
+        notify-send -a portfolio 'Portfolio backup done' "Copied to $dir" || true
+    else
+        notify-send -a portfolio -u critical 'Portfolio backup failed' \
+            'See: journalctl --user -u portfolio-backup' || true
+    fi
+}
+trap notify EXIT
+
 # the dumps hold password hashes and visitors' messages
 umask 077
 mkdir -p "$dir"
