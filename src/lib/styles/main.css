@@ -576,12 +576,6 @@ a.card:hover {
   font-size: 15px;
 }
 
-.post {
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
 .post__back {
   font-size: 15px;
 }
