@@ -14,8 +14,8 @@ module.exports = {
 				HOST: '127.0.0.1',
 				PORT: '3001',
 				ORIGIN: 'https://bigyandahal.com',
-				// the visitor's address as passed on by nginx, for rate limiting
-				ADDRESS_HEADER: 'x-forwarded-for'
+				// the visitor's address as set by Cloudflare, for rate limiting
+				ADDRESS_HEADER: 'cf-connecting-ip'
 			}
 		}
 	]

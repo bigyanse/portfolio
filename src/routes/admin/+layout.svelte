@@ -27,6 +27,12 @@
 						<span class="count" title="Waiting for approval">{data.waiting}</span>
 					{/if}
 				</a>
+				<a href="/admin/messages" aria-current={path === '/admin/messages' ? 'page' : undefined}>
+					Messages
+					{#if data.unread}
+						<span class="count" title="Unread">{data.unread}</span>
+					{/if}
+				</a>
 			</nav>
 			<div class="sidebar__foot">
 				<a href="/">View site</a>

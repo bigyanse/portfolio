@@ -1,4 +1,6 @@
 <script lang="ts">
+	import MarkdownEditor from '../../../../lib/components/MarkdownEditor.svelte';
+
 	let { data, form } = $props();
 
 	// After a failed save, show what was typed rather than what is stored
@@ -25,7 +27,7 @@
 	<form class="form editor" method="POST" action="?/save">
 		<div class="editor__main">
 			<label>Title <input class="editor__title" name="title" required value={input.title} /></label>
-			<label class="editor__body">Content, in Markdown <textarea name="content" value={input.content}></textarea></label>
+			<MarkdownEditor name="content" value={input.content} />
 		</div>
 		<div class="editor__side">
 			<section class="card panel">
@@ -47,7 +49,7 @@
 			</section>
 			<section class="card panel">
 				<h2>Cover</h2>
-				<label>Image URL <input name="coverImage" type="url" bind:value={cover} /></label>
+				<label>Image URL <input name="coverImage" bind:value={cover} /></label>
 				{#if cover}
 					<img class="editor__cover" src={cover} alt="Cover preview" />
 				{/if}

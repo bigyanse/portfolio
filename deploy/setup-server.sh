@@ -39,7 +39,7 @@ fi
 PATH=$HOME/.local/node/bin:$PATH npm install -g pm2@7.1.4
 INSTALL
 
-scp -q deploy/ecosystem.config.cjs "$host":apps/portfolio/
+scp -q deploy/ecosystem.config.cjs deploy/backup-db.sh "$host":apps/portfolio/
 deploy/deploy.sh "$host":apps/portfolio/
 
 ssh "$host" 'bash -s' <<'START'
@@ -50,7 +50,9 @@ pm2 save
 
 # start PM2 again after a reboot
 line='@reboot PATH=$HOME/.local/node/bin:$PATH pm2 resurrect # portfolio-pm2'
-{ crontab -l 2>/dev/null | grep -v '# portfolio-pm2' || true; echo "$line"; } | crontab -
+# and back up the database every night
+backup='30 2 * * * $HOME/apps/portfolio/backup-db.sh # portfolio-backup'
+{ crontab -l 2>/dev/null | grep -vE '# portfolio-(pm2|backup)' || true; echo "$line"; echo "$backup"; } | crontab -
 
 sleep 3
 curl -fsS -o /dev/null http://127.0.0.1:3001/

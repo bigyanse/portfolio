@@ -16,7 +16,7 @@
   font-size: 28px;
 }
 
-.admin h2 {
+.admin .panel h2 {
   font-size: 16px;
 }
 
@@ -298,17 +298,80 @@
   font-weight: 600;
 }
 
-.admin .editor__body {
+/* Markdown editor */
+.admin .md {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.admin .editor .editor__body textarea {
+/* Headings in the preview keep the size they have on the post page */
+.admin .md__preview h1 {
+  font-size: 2em;
+}
+
+.admin .md__preview > :first-child {
+  margin-top: 0;
+}
+
+/* Stays in view while scrolling through a long post */
+.admin .md__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 8px;
+  background-color: var(--primary);
+}
+
+.admin .md__tabs,
+.admin .md__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.admin .md__tools button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--text);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.admin .md__tools button:hover {
+  color: var(--accent-1);
+  border-color: var(--accent-1);
+}
+
+.admin .form .md textarea {
   flex: 1;
   min-height: 65vh;
   font-family: ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.7;
   resize: vertical;
+}
+
+.admin .form .md textarea[hidden] {
+  display: none;
+}
+
+.admin .md__preview {
+  flex: 1;
+  min-height: 65vh;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .admin .editor__cover {

@@ -15,7 +15,8 @@
 	<meta property="og:title" content={post.title} />
 	<meta property="og:description" content={post.brief} />
 	{#if post.coverImage}
-		<meta property="og:image" content={post.coverImage} />
+		<!-- social sites need the full address -->
+		<meta property="og:image" content={new URL(post.coverImage, 'https://bigyandahal.com').href} />
 	{/if}
 </svelte:head>
 

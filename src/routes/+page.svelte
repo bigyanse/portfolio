@@ -1,10 +1,11 @@
 <script lang="ts">
 	import Blog from '../lib/components/Blog.svelte';
+	import ContactForm from '../lib/components/ContactForm.svelte';
 	import Experience from '../lib/components/Experience.svelte';
 	import Projects from '../lib/components/Projects.svelte';
 	import SectionHeading from '../lib/components/SectionHeading.svelte';
 
-	let { data } = $props();
+	let { data, form } = $props();
 </script>
 
 <svelte:head>
@@ -72,11 +73,6 @@
 	<section id="contact">
 		<SectionHeading title="Contact" />
 		<div class="contact">
-			<form class="form">
-				<input type="text" name="name" autocomplete="name" placeholder="Name" aria-label="Name" />
-				<input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" />
-				<textarea name="message" placeholder="Message" aria-label="Message"></textarea>
-				<button class="button">Send message</button>
-			</form>
+			<ContactForm result={form} />
 		</div>
 	</section>

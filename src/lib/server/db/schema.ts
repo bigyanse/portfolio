@@ -55,3 +55,13 @@ export const users = pgTable('users', {
 	passwordHash: text('password_hash').notNull(),
 	createdAt: createdAt()
 });
+
+// sent through the contact form
+export const messages = pgTable('messages', {
+	id: serial('id').primaryKey(),
+	name: text('name').notNull(),
+	email: text('email').notNull(),
+	body: text('body').notNull(),
+	read: boolean('read').notNull().default(false),
+	createdAt: createdAt()
+});
