@@ -58,7 +58,7 @@ Uploaded files are kept in `uploads/` in the app folder (or `UPLOAD_DIR`), and a
 
 ## Backups
 
-On the server, `deploy/backup-db.sh` runs from cron every night (installed by `deploy/setup-server.sh`) and keeps 14 days of dumps in `~/apps/portfolio/backups`. They sit on the same machine as the database, so copy them elsewhere now and then. To restore into an empty database: `gunzip -c <file> | psql "$DATABASE_URL"`.
+On the server, `deploy/backup-db.sh` runs from cron every night (installed by `deploy/setup-server.sh`) and keeps 14 days of dumps in `~/apps/portfolio/backups`. They sit on the same machine as the database, so run `deploy/pull-backups.sh` on your own machine now and then: it takes a fresh backup and copies them to `~/backups/portfolio`, where they are kept for 90 days. To restore into an empty database: `gunzip -c <file> | psql "$DATABASE_URL"`.
 
 ## Todo
 
