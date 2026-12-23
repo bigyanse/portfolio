@@ -1,15 +1,19 @@
 import { fail } from '@sveltejs/kit';
+import { marked } from 'marked';
 import { getPosts } from '../lib/server/blog';
 import { addMessage } from '../lib/server/messages';
 import { allow } from '../lib/server/rate-limit';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ parent }) => {
+	const { content } = await parent();
+	// The HTML is not sanitised: only the site owner can edit the text
+	const aboutHtml = await marked.parse(content.about.text);
 	try {
-		return { posts: await getPosts(5) };
+		return { aboutHtml, posts: await getPosts(5) };
 	} catch (error) {
 		console.error('Could not load blog posts:', error);
-		return { posts: [] };
+		return { aboutHtml, posts: [] };
 	}
 };
 

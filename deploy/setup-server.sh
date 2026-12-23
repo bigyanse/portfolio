@@ -39,13 +39,15 @@ fi
 PATH=$HOME/.local/node/bin:$PATH npm install -g pm2@7.1.4
 INSTALL
 
-scp -q deploy/ecosystem.config.cjs deploy/backup-db.sh "$host":apps/portfolio/
+scp -q deploy/ecosystem.config.cjs deploy/backup-db.sh deploy/allow-uploads.sh "$host":apps/portfolio/
 deploy/deploy.sh "$host":apps/portfolio/
 
 ssh "$host" 'bash -s' <<'START'
 set -euo pipefail
 export PATH=$HOME/.local/node/bin:$PATH
-pm2 startOrReload ~/apps/portfolio/ecosystem.config.cjs
+# started afresh, so that changed settings apply; a reload can also get stuck
+pm2 delete portfolio 2>/dev/null || true
+pm2 start ~/apps/portfolio/ecosystem.config.cjs
 pm2 save
 
 # start PM2 again after a reboot

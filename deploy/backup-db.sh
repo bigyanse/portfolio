@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs on the server, from cron: dumps the database and keeps the last 14 days.
+# Runs on the server, from cron: dumps the database and the uploaded files, and
+# keeps the last 14 days.
 # Usage: backup-db.sh [app folder]
 set -euo pipefail
 
@@ -14,4 +15,9 @@ file=$dir/portfolio-$(date +%F).sql.gz
 # written under another name first, so that a failed dump never replaces a good one
 pg_dump --no-owner "$url" | gzip > "$file.part"
 mv "$file.part" "$file"
-find "$dir" -name 'portfolio-*.sql.gz' -mtime +13 -delete
+if [ -d "$app/uploads" ]; then
+    files=$dir/uploads-$(date +%F).tar.gz
+    tar -czf "$files.part" -C "$app" uploads
+    mv "$files.part" "$files"
+fi
+find "$dir" \( -name 'portfolio-*.sql.gz' -o -name 'uploads-*.tar.gz' \) -mtime +13 -delete

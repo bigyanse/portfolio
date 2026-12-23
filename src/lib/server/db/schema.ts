@@ -1,4 +1,4 @@
-import { boolean, index, integer, pgEnum, pgTable, primaryKey, serial, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, index, integer, jsonb, pgEnum, pgTable, primaryKey, serial, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 export const postStatus = pgEnum('post_status', ['draft', 'published']);
 
@@ -64,4 +64,12 @@ export const messages = pgTable('messages', {
 	body: text('body').notNull(),
 	read: boolean('read').notNull().default(false),
 	createdAt: createdAt()
+});
+
+// Edited home page sections. A section without a row shows its default.
+export const sections = pgTable('sections', {
+	key: text('key').primaryKey(),
+	position: integer('position'),
+	visible: boolean('visible').notNull().default(true),
+	content: jsonb('content')
 });

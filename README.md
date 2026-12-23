@@ -50,6 +50,12 @@ deploy/deploy.sh nanode:apps/portfolio/
 
 Messages are saved to the database and read at `/admin/messages`. Nothing is emailed.
 
+## Home page
+
+Everything on the home page is edited at `/admin/home`. What has not been edited comes from `src/lib/content.ts`.
+
+Uploaded files are kept in `uploads/` in the app folder (or `UPLOAD_DIR`), and are part of the nightly backup. nginx refuses uploads over 1 MB until `sudo bash allow-uploads.sh` has been run on the server.
+
 ## Backups
 
 On the server, `deploy/backup-db.sh` runs from cron every night (installed by `deploy/setup-server.sh`) and keeps 14 days of dumps in `~/apps/portfolio/backups`. They sit on the same machine as the database, so copy them elsewhere now and then. To restore into an empty database: `gunzip -c <file> | psql "$DATABASE_URL"`.

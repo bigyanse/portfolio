@@ -1,30 +1,24 @@
 <script lang="ts">
+	import type { Content } from '../content';
 	import SectionHeading from './SectionHeading.svelte';
 
-	const projects = [
-		{ name: 'Passman', alt: 'Passman', image: 'passman', url: 'https://github.com/bigyanse/passman' },
-		{ name: 'LMS', alt: 'Library Management System', image: 'lms', url: 'https://github.com/bigyanse/lms-frontend' },
-		{ name: 'Moard', alt: 'Moard', image: 'moard', url: 'https://github.com/bigyanse/moard' },
-		{ name: 'SamacharAPI', alt: 'SamacharAPI', image: 'samacharapi' },
-		{ name: 'Lesdo', alt: 'Todo App', image: 'todoapp', url: 'https://lesdo.netlify.app' },
-		{ name: 'Sweneht', alt: 'Sweneht', image: 'sweneht', url: 'https://sweneht.netlify.app' }
-	];
+	let { content }: { content: Content['projects'] } = $props();
 </script>
 
 <section id="projects">
-	<SectionHeading title="Projects" />
+	<SectionHeading title={content.heading} />
 	<div class="projects">
-		{#each projects as project (project.name)}
+		{#each content.items as project, i (i)}
 			<!-- a project without an address is shown, but is not a link -->
 			<svelte:element
 				this={project.url ? 'a' : 'div'}
-				href={project.url}
+				href={project.url || undefined}
 				target={project.url ? '_blank' : undefined}
 				rel={project.url ? 'noopener' : undefined}
 				class="project"
 			>
 				<div>
-					<img src="/assets/img/{project.image}.webp" alt={project.alt} width="250" height="200" loading="lazy" />
+					<img src={project.image} alt={project.alt || project.name} width="250" height="200" loading="lazy" />
 					<div class="project__info">
 						<span>{project.name}</span>
 						{#if project.url}

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import Comments from '../../../lib/components/Comments.svelte';
 	import PostActions from '../../../lib/components/PostActions.svelte';
+	import PostList from '../../../lib/components/PostList.svelte';
+	import SectionHeading from '../../../lib/components/SectionHeading.svelte';
+	import Tags from '../../../lib/components/Tags.svelte';
 	import { formatMonth } from '../../../lib/date';
 
 	let { data, form } = $props();
@@ -25,15 +28,9 @@
 	<header class="post__header">
 		<h1>{post.title}</h1>
 		<p class="meta">
-			{#if post.publishedAt}{formatMonth(post.publishedAt)}{/if}
+			{post.publishedAt ? `${formatMonth(post.publishedAt)} · ` : ''}{data.minutes} min read
 		</p>
-		{#if post.tags.length}
-			<ul class="tags">
-				{#each post.tags as tag (tag)}
-					<li>{tag}</li>
-				{/each}
-			</ul>
-		{/if}
+		<Tags tags={post.tags} />
 	</header>
 	{#if post.coverImage}
 		<img class="post__cover" src={post.coverImage} alt="" />
@@ -47,3 +44,10 @@
 		<Comments comments={data.comments} result={form} />
 	{/key}
 </article>
+
+{#if data.related.length}
+	<section>
+		<SectionHeading title="More posts" />
+		<PostList posts={data.related} />
+	</section>
+{/if}

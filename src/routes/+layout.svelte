@@ -4,7 +4,7 @@
 	import Header from '../lib/components/Header.svelte';
 	import '../lib/styles/main.css';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
 	// The admin panel brings its own layout
 	let admin = $derived(page.route.id?.startsWith('/admin'));
@@ -14,9 +14,9 @@
 	{@render children()}
 {:else}
 	<a class="skip-link" href="#content">Skip to content</a>
-	<Header />
+	<Header name={data.content.site.name} content={data.content} placements={data.placements} />
 	<main id="content" class="container main">
 		{@render children()}
 	</main>
-	<Footer />
+	<Footer site={data.content.site} />
 {/if}

@@ -3,11 +3,11 @@
 	import PostList from './PostList.svelte';
 	import SectionHeading from './SectionHeading.svelte';
 
-	let { posts }: { posts: PostSummary[] } = $props();
+	let { posts, heading }: { posts: PostSummary[]; heading: string } = $props();
 </script>
 
 <section id="blog">
-	<SectionHeading title="Blog">
+	<SectionHeading title={heading}>
 		{#snippet action()}
 			{#if posts.length}
 				<a href="/blog">All posts →</a>

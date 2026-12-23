@@ -1,6 +1,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { marked } from 'marked';
-import { getPost } from '../../../lib/server/blog';
+import { getPost, getRelated, readingMinutes } from '../../../lib/server/blog';
 import { addComment, getComments, getLikes, toggleLike } from '../../../lib/server/engagement';
 import { allow } from '../../../lib/server/rate-limit';
 import type { Actions, PageServerLoad } from './$types';
@@ -25,13 +25,14 @@ const visitorId = (value: string | undefined) => (value && UUID.test(value) ? va
 
 export const load: PageServerLoad = async ({ params, cookies }) => {
 	const post = await findPost(params.slug);
-	const [likes, comments] = await Promise.all([
+	const [likes, comments, related] = await Promise.all([
 		getLikes(post.id, visitorId(cookies.get(VISITOR))),
-		getComments(post.id)
+		getComments(post.id),
+		getRelated(post.slug, post.tags)
 	]);
 
 	// The HTML is not sanitised: only the site owner can write posts
-	return { post, likes, comments, html: await marked.parse(post.content) };
+	return { post, likes, comments, related, minutes: readingMinutes(post.content), html: await marked.parse(post.content) };
 };
 
 export const actions: Actions = {
